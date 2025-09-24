@@ -8,4 +8,16 @@ class univariate():
             else:
                 quan.append(columnName)
         return quan,qual
+
+    def outliersSplit(descriptive):
+        LowOutliers=[]
+        HighOutliers=[]
+        for columnName in descriptive.columns:
+            if(descriptive[columnName]["min"]<descriptive[columnName]["Lesser"]):
+                LowOutliers.append(columnName)
+            if(descriptive[columnName]["max"]>descriptive[columnName]["Greater"]):
+                HighOutliers.append(columnName)
+        return LowOutliers,HighOutliers
+                
+        
     
