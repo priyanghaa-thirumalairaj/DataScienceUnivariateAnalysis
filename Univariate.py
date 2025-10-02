@@ -38,6 +38,8 @@ class univariate():
             descriptive.loc['kurtosis',column]=dataset[column].kurtosis()
             descriptive.loc['skew',column]='Normal' if descriptive[column]['skewness'] == 0 else 'RightSkew' if descriptive[column]['skewness'] > 0 else 'LeftSkew'
             descriptive.loc['kurtic',column]='MesoKurtic' if descriptive[column]['kurtosis'] == 3 else 'LeptoKurtic' if descriptive[column]['kurtosis'] > 3 else 'PlayKurtic'
+            descriptive.loc['variance',column]=dataset[column].var()
+            descriptive.loc['SD',column]=dataset[column].std()
         return descriptive   
 
     def frequencyTable(dataset,columnName,frequencyTable):
@@ -46,6 +48,35 @@ class univariate():
         frequencyTable['RelativeFrequency']=(frequencyTable['Frequency']/len(dataset))
         frequencyTable['CumulativeFrequency']=frequencyTable['RelativeFrequency'].cumsum()
         return frequencyTable
+
+    def get_pdf_probability(dataset,startRange,endRange):
+        from matplotlib import pyplot
+        from scipy.stats import norm
+        import seaborn as sns
+        ax=sns.distplot(dataset,kde=True,kde_kws={'color':'blue'},color='green')
+        pyplot.axvline(startRange,color='Red')
+        pyplot.axvline(endRange,color='Red')
+
+        sample=dataset
+        sample_mean=dataset.mean()
+        sample_std=dataset.std()
+        print('Mean=%.3f, Std_Deviation=%.3f '% (sample_mean,sample_std))
+
+        dist=norm(sample_mean,sample_std)
+
+        values=[value for value in range(startRange,endRange)]
+        probabilities=[dist.pdf(value) for value in values]
+        prob=sum(probabilities)
+        print("PDF value is ",prob)
+        return prob
+
+    def snd(dataset):
+        import seaborn as sns
+        sample_mean=dataset.mean()
+        sample_std=dataset.std()
+        values = [i for i in dataset]
+        zscore = [((j-sample_mean)/sample_std) for j in values]
+        return zscore     
                 
         
     
